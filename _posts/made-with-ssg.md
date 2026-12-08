@@ -1,5 +1,5 @@
 ---
-title: "Made with SSG & Skeletonic CSS | White Collar Boxing Training"
+title: "Made with SSG & Skeletonic | White Collar Boxing Training"
 description: "Technical overview of how whitecollarboxingtraining.com is compiled with the Rust Static Site Generator (SSG) and Skeletonic CSS."
 layout: "page"
 permalink: "https://whitecollarboxingtraining.com/made-with-ssg/"

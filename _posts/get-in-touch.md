@@ -1,5 +1,5 @@
 ---
-title: "Get in Touch | Anchor Hall, Bulwer Rd, Barnet, London EN5 5EX"
+title: "Get in Touch | Anchor Hall, Bulwer Rd, Barnet EN5 5EX"
 description: "Contact White Collar Boxing Training at Anchor Hall, Bulwer Rd, Barnet, London EN5 5EX. Call Gary Foley on 07749 116927 or Sean Murphy on 07729 980677."
 layout: "contact"
 permalink: "https://whitecollarboxingtraining.com/get-in-touch/"

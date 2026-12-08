@@ -1,6 +1,6 @@
 ---
 title: "Meet Our Boxing Trainers | Gary Foley & Sean Murphy"
-description: "Train in London with Head White Collar Boxing Coach Gary Foley (07749 116927) and Commonwealth Games Gold Medallist & Lonsdale Belt Winner Sean Murphy (07729 980677)."
+description: "Train in London with Head Coach Gary Foley (07749 116927) and Commonwealth Games Gold Medallist & Lonsdale Belt Winner Sean Murphy (07729 980677)."
 layout: "page"
 permalink: "https://whitecollarboxingtraining.com/trainers/"
 eyebrow: "British, Commonwealth & London Ringside Pedigree"
