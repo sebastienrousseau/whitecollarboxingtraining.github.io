@@ -15,7 +15,7 @@ def _lin(c: float) -> float:
 
 def _luminance(hex_colour: str) -> float:
     h = hex_colour.lstrip("#")
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    r, g, b = (int(h[i : i + 2], 16) for i in (0, 2, 4))
     return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
 
 
@@ -27,20 +27,20 @@ def ratio(fg: str, bg: str) -> float:
 
 PAIRS = [
     # (label, foreground, background)
-    ("light body text",      "#090a0f", "#ffffff"),
+    ("light body text", "#090a0f", "#ffffff"),
     ("light secondary/surf", "#1e2028", "#f4f4f6"),
-    ("light muted / bg",     "#3b3e4a", "#ffffff"),
-    ("light muted / surf",   "#3b3e4a", "#f4f4f6"),
-    ("light brand / bg",     "#8a0000", "#ffffff"),
-    ("light brand / surf",   "#8a0000", "#f4f4f6"),
-    ("light btn text",       "#ffffff", "#8a0000"),
-    ("dark body text",       "#ffffff", "#050608"),
-    ("dark secondary/surf",  "#d4d8e2", "#0c0e14"),
-    ("dark muted / bg",      "#a3aab8", "#050608"),
-    ("dark muted / surf",    "#a3aab8", "#0c0e14"),
-    ("dark brand / bg",      "#facc15", "#050608"),
-    ("dark brand / surf",    "#facc15", "#0c0e14"),
-    ("dark btn text",        "#050608", "#facc15"),
+    ("light muted / bg", "#3b3e4a", "#ffffff"),
+    ("light muted / surf", "#3b3e4a", "#f4f4f6"),
+    ("light brand / bg", "#8a0000", "#ffffff"),
+    ("light brand / surf", "#8a0000", "#f4f4f6"),
+    ("light btn text", "#ffffff", "#8a0000"),
+    ("dark body text", "#ffffff", "#050608"),
+    ("dark secondary/surf", "#d4d8e2", "#0c0e14"),
+    ("dark muted / bg", "#a3aab8", "#050608"),
+    ("dark muted / surf", "#a3aab8", "#0c0e14"),
+    ("dark brand / bg", "#facc15", "#050608"),
+    ("dark brand / surf", "#facc15", "#0c0e14"),
+    ("dark btn text", "#050608", "#facc15"),
 ]
 
 AAA = 7.0
@@ -53,7 +53,9 @@ def main() -> int:
         r = ratio(fg, bg)
         worst = min(worst, r)
         print(f"{label:22} {fg:9} {bg:9} {r:5.2f}  {'PASS' if r >= AAA else 'FAIL'}")
-    print(f"\nworst pair: {worst:.2f}:1  ->  {'ALL AAA' if worst >= AAA else 'BELOW AAA'}")
+    print(
+        f"\nworst pair: {worst:.2f}:1  ->  {'ALL AAA' if worst >= AAA else 'BELOW AAA'}"
+    )
     return 0 if worst >= AAA else 1
 
 
