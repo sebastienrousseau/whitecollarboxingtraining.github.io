@@ -75,7 +75,7 @@ make serve
 | Component | Path | Responsibility |
 | :--- | :--- | :--- |
 | Content Source | `_posts/*.md` | Frontmatter-validated Markdown pages for programmes, trainers, classes, and FAQs |
-| Theme Layouts | `_layouts/*.html`, `_layouts/styles.css` | The `whitecollarboxingtraining` theme from ssg-themes.github.io (`make theme-sync`), built on Skeletonic CSS |
+| Theme Layouts | `_layouts/*.html`, `_layouts/styles.css` | The anonymous `arena` theme from ssg-themes.github.io (`make theme-sync`); brand strings come from `brand.toml` (`make brand`) |
 | Hosting | `wrangler.jsonc`, `worker/notFound.js`, `_redirects` | Cloudflare Workers static assets: preview on workers.dev, production on `whitecollarboxingtraining.com/*` |
 | Legacy Archive | `archive/legacy-gae-2015/` | Complete 2015 Google App Engine Python 2.7 / `webapp2` / Jinja2 source archive |
 

@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2015-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build audit contrast validate lint test verify serve theme-sync clean help
+.PHONY: all brand build audit contrast validate lint test verify serve theme-sync clean help
 
 all: verify
 
 help:
 	@echo "Available Makefile targets:"
+	@echo "  make brand      - Write brand.toml into every page's front matter"
 	@echo "  make build      - Build the site into public/, prune it and run ssg audit"
 	@echo "  make audit      - Run WCAG 2.2 AAA checks and SSG audit"
 	@echo "  make contrast   - Verify color tokens against WCAG 2.2 AAA math ratios"
@@ -14,7 +15,7 @@ help:
 	@echo "  make test       - Run automated regression tests"
 	@echo "  make verify     - Run full gate: lint, test, audit"
 	@echo "  make serve      - Serve compiled site locally from public/"
-	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/whitecollarboxingtraining - copy _layouts/ from the theme"
+	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/arena - copy _layouts/ from the theme"
 	@echo "  make clean      - Remove build artifacts and temporary files"
 
 # Builds are reproducible: ssg dates generated files (the SBOM) from
@@ -27,7 +28,13 @@ export SOURCE_DATE_EPOCH
 # checksummed archive. post-build.py owns the fixes ssg does not make;
 # prune-output.py removes what the host must not serve; `ssg audit`
 # then checks the final files.
+# The Arena theme reads every brand string from page front matter, which
+# ssg 0.0.77 only passes flat; brand.toml holds them once.
+brand:
+	@python3 scripts/brand_sync.py brand.toml _posts
+
 build:
+	@python3 scripts/brand_sync.py brand.toml _posts --check
 	@rm -rf public
 	@ssg build -f ssg.toml -q
 	@python3 scripts/post-build.py
@@ -59,7 +66,7 @@ verify: lint test audit
 serve: build
 	@cd public && python3 -m http.server 8000 --bind 127.0.0.1
 
-# The layouts come from the whitecollarboxingtraining theme in
+# The layouts come from the anonymous Arena theme (themes/arena) in
 # ssg-themes.github.io; CI fails when _layouts/ differs from the theme at
 # its pinned commit.
 theme-sync:

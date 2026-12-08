@@ -1,146 +1,119 @@
 <!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: 2015-2026 Sebastien Rousseau -->
-<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-<html lang="en-GB" data-theme="dark" data-theme-mode="dark" class="no-js">
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Arena: a site theme for a sports or fitness training club.
+     Every brand string (name, logo, address, telephone numbers, coaches,
+     programmes, navigation and footer links) is page front matter, so the
+     layouts name no club. `no-js` is removed by theme-init.js. -->
+<html lang="{{language}}" class="no-js">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{title}}</title>
-  <meta name="author" content="Sebastien Rousseau">
-  <meta name="description" content="{{description}}">
-  <meta name="geo.region" content="GB-BNE">
-  <meta name="geo.placename" content="Barnet, London">
-  <meta name="geo.position" content="51.651161;-0.17987">
-  <meta name="ICBM" content="51.651161, -0.17987">
-  {{#block "meta_robots"}}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{{/block}}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; img-src 'self' data: https:; media-src 'self'; style-src 'self'; font-src 'self'; form-action 'self' https://formspree.io mailto:; frame-ancestors 'none'; base-uri 'self';" />
+  <meta name="author" content="{{author}}" />
+  <meta name="description" content="{{description}}" />
+  {{#if geo_region}}<meta name="geo.region" content="{{geo_region}}" />
+  <meta name="geo.placename" content="{{geo_placename}}" />
+  <meta name="geo.position" content="{{latitude}};{{longitude}}" />
+  <meta name="ICBM" content="{{latitude}}, {{longitude}}" />{{/if}}
+  {{#block "meta_robots"}}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{{/block}}
+  <!-- Same-origin by default. `image_origin` adds the one host photographs
+       and icons may come from; `form_origin` the one host an enquiry form
+       may post to. Either left empty keeps that directive same-origin. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: {{image_origin}}; media-src 'self'; font-src 'self'; connect-src 'self' {{form_origin}}; manifest-src 'self'; form-action 'self' {{form_origin}}" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="White Collar Boxing Training">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="{{title}} | White Collar Boxing Training">
-  <meta property="og:description" content="{{description}}">
-  <meta property="og:image" content="{{banner}}">
-  <meta property="og:url" content="{{permalink}}">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{name}}" />
+  <meta property="og:locale" content="{{og_locale}}" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{title}}" />
+  <meta name="twitter:description" content="{{description}}" />
+  {{#if banner}}<meta property="og:image" content="{{banner}}" />
+  <meta name="twitter:image" content="{{banner}}" />{{/if}}
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{title}} | White Collar Boxing Training">
-  <meta name="twitter:description" content="{{description}}">
-  <meta name="twitter:image" content="{{banner}}">
-
-  <link rel="alternate" href="{{permalink}}" hreflang="en-gb" />
-  <link rel="alternate" href="{{permalink}}" hreflang="en" />
-  <link rel="canonical" href="{{permalink}}" />
-  <link rel="icon" type="image/svg+xml" href="{{logo}}" />
-  <link rel="icon" type="image/png" href="https://cloudcdn.pro/whitecollarboxingtraining/v1/icons/32x32.png" sizes="32x32" />
-  <link rel="icon" type="image/png" href="https://cloudcdn.pro/whitecollarboxingtraining/v1/icons/16x16.png" sizes="16x16" />
-  <link rel="apple-touch-icon" href="https://cloudcdn.pro/whitecollarboxingtraining/v1/icons/180x180.png" sizes="180x180" />
+  <!-- The page's address. The not-found page replaces this block with
+       nothing: it has no canonical address to declare. -->
+  {{#block "address"}}<link rel="canonical" href="{{permalink}}" />
+  <meta property="og:url" content="{{permalink}}" />
+  <link rel="alternate" hreflang="{{language}}" href="{{permalink}}" />
+  <link rel="alternate" hreflang="x-default" href="{{permalink}}" />{{/block}}
+  {{#if favicon}}<link rel="icon" type="image/svg+xml" href="{{favicon}}" />{{/if}}
+  {{#if icon_32}}<link rel="icon" type="image/png" href="{{icon_32}}" sizes="32x32" />{{/if}}
+  {{#if icon_16}}<link rel="icon" type="image/png" href="{{icon_16}}" sizes="16x16" />{{/if}}
+  {{#if touch_icon}}<link rel="apple-touch-icon" href="{{touch_icon}}" sizes="180x180" />{{/if}}
   <link rel="manifest" href="/manifest.json" />
-  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="White Collar Boxing Training RSS Feed" />
-  <link rel="stylesheet" href="/skeletonic.min.css">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="{{name}} RSS feed" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/styles.css" />
   <script src="/theme-init.js"></script>
 
+  <!-- Structured data. `org_type` is the schema.org type of the club
+       (ExerciseGym, SportsClub, SportsActivityLocation...). The coaches and
+       programmes are optional: leave `coach_1_name` or `offer_1_name` empty
+       to omit them. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ExerciseGym", "SportsActivityLocation", "LocalBusiness"],
-        "@id": "https://whitecollarboxingtraining.com/#gym",
-        "name": "White Collar Boxing Training",
-        "alternateName": ["White Collar Boxing London", "White Collar Boxing Barnet"],
-        "url": "https://whitecollarboxingtraining.com/",
-        "logo": "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg",
-        "image": "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp",
-        "description": "Premier white collar boxing training in Barnet, North London and the UK. Beginner, amateur, and advanced boxing coaching and 1-to-1 executive fight camps led by Gary Foley and Commonwealth Games Gold Medallist Sean Murphy.",
-        "telephone": "+44-7749-116927",
-        "priceRange": "££",
-        "currenciesAccepted": "GBP",
+        "@type": ["{{org_type}}", "LocalBusiness"],
+        "@id": "{{site_url}}#club",
+        "name": "{{name}}",
+        "url": "{{site_url}}",
+        "logo": "{{logo}}",
+        "image": "{{social_image}}",
+        "description": "{{org_description}}",
+        "telephone": "{{telephone}}",
+        "priceRange": "{{price_range}}",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Anchor Hall, Bulwer Rd",
-          "addressLocality": "Barnet, London",
-          "addressRegion": "Greater London",
-          "postalCode": "EN5 5EX",
-          "addressCountry": "GB"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 51.651161,
-          "longitude": -0.17987
-        },
-        "areaServed": [
-          { "@type": "City", "name": "London" },
-          { "@type": "AdministrativeArea", "name": "Barnet" },
-          { "@type": "Country", "name": "United Kingdom" }
-        ],
+          "streetAddress": "{{street_address}}",
+          "addressLocality": "{{locality}}",
+          "addressRegion": "{{region}}",
+          "postalCode": "{{postal_code}}",
+          "addressCountry": "{{country}}"
+        }{{#if latitude}},
+        "geo": { "@type": "GeoCoordinates", "latitude": {{latitude}}, "longitude": {{longitude}} }{{/if}}{{#if coach_1_name}},
         "employee": [
           {
             "@type": "Person",
-            "@id": "https://whitecollarboxingtraining.com/trainers/#gary-foley",
-            "name": "Gary Foley",
-            "jobTitle": "Head White Collar Boxing Coach",
-            "telephone": "+44-7749-116927",
-            "image": "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/other/gary.webp",
-            "description": "Over 20 years of white collar boxing experience in London and the UK, and 9+ years as a qualified boxing trainer."
-          },
+            "@id": "{{coach_1_id}}",
+            "name": "{{coach_1_name}}",
+            "jobTitle": "{{coach_1_title}}",
+            "telephone": "{{coach_1_tel}}",
+            "image": "{{coach_1_image}}",
+            "description": "{{coach_1_bio}}"
+          }{{#if coach_2_name}},
           {
             "@type": "Person",
-            "@id": "https://whitecollarboxingtraining.com/trainers/#sean-murphy",
-            "name": "Sean Murphy",
-            "jobTitle": "Senior Championship Boxing Coach",
-            "telephone": "+44-7729-980677",
-            "image": "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/other/sean.webp",
-            "award": [
-              "Commonwealth Games Gold Medallist",
-              "British Lonsdale Belt Outright Winner",
-              "World Title Contender"
-            ],
-            "description": "Commonwealth Games Gold Medallist, British Lonsdale Belt Outright winner, and World Title contender with decades of professional boxing and fitness coaching experience."
-          }
-        ],
+            "@id": "{{coach_2_id}}",
+            "name": "{{coach_2_name}}",
+            "jobTitle": "{{coach_2_title}}",
+            "telephone": "{{coach_2_tel}}",
+            "image": "{{coach_2_image}}",
+            "description": "{{coach_2_bio}}"
+          }{{/if}}
+        ]{{/if}}{{#if offer_1_name}},
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "White Collar Boxing Programmes",
+          "name": "{{offer_catalog}}",
           "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Basic / Beginner Boxing Training",
-                "description": "Foundational stance, footwork, defence, pad work, and cardiovascular conditioning for complete beginners."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Amateur / Mid-Level Boxing Training",
-                "description": "Combination punching, defensive head movement, controlled technical sparring, and 8-to-12-week charity bout preparation."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Advanced Competitive Fight Camp",
-                "description": "High-intensity championship rounds, tactical ring generalship, nutrition periodisation, and 1-to-1 corner preparation."
-              }
-            }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{offer_1_name}}", "description": "{{offer_1_desc}}" } }{{#if offer_2_name}},
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{offer_2_name}}", "description": "{{offer_2_desc}}" } }{{/if}}{{#if offer_3_name}},
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{offer_3_name}}", "description": "{{offer_3_desc}}" } }{{/if}}
           ]
-        }
+        }{{/if}}
       },
       {
         "@type": "WebSite",
-        "@id": "https://whitecollarboxingtraining.com/#website",
-        "url": "https://whitecollarboxingtraining.com/",
-        "name": "White Collar Boxing Training",
-        "description": "{{description}}",
-        "inLanguage": "en-GB",
-        "publisher": { "@id": "https://whitecollarboxingtraining.com/#gym" }
+        "@id": "{{site_url}}#website",
+        "url": "{{site_url}}",
+        "name": "{{name}}",
+        "inLanguage": "{{language}}",
+        "publisher": { "@id": "{{site_url}}#club" }
       },
       {
         "@type": "WebPage",
@@ -148,18 +121,18 @@
         "url": "{{permalink}}",
         "name": "{{title}}",
         "description": "{{description}}",
-        "inLanguage": "en-GB",
-        "isPartOf": { "@id": "https://whitecollarboxingtraining.com/#website" },
-        "about": { "@id": "https://whitecollarboxingtraining.com/#gym" }
+        "inLanguage": "{{language}}",
+        "isPartOf": { "@id": "{{site_url}}#website" },
+        "about": { "@id": "{{site_url}}#club" }
       }
     ]
   }
   </script>
 </head>
-<body class="style-visage">
+<body class="style-arena">
   <a class="skip-link" href="#main">Skip to main content</a>
   {{> header}}
-  <main id="main" class="style-visage" aria-label="Main content">{{#block "main"}}{{/block}}</main>
+  <main id="main">{{#block "main"}}{{/block}}</main>
   {{> footer}}
   <script src="/main.js" defer></script>
 </body>

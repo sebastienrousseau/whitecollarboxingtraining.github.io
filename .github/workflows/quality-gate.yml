@@ -65,7 +65,7 @@ jobs:
             exit 1
           fi
 
-  # The layouts come from the whitecollarboxingtraining theme in
+  # The layouts come from the anonymous Arena theme (themes/arena) in
   # ssg-themes.github.io. Check the theme out at a pinned commit and fail
   # when the committed _layouts/ differ from it, so a layout change made
   # here without the theme change (or the reverse) is caught in review.
@@ -75,10 +75,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # PENDING: themes/whitecollarboxingtraining is not yet published in
+      # PENDING: themes/arena is not yet published in
       # ssg-themes.github.io; this placeholder is replaced by the commit
       # that adds it.
-      THEME_SHA: "PENDING-whitecollarboxingtraining-theme"
+      THEME_SHA: "PENDING-arena"
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -95,8 +95,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/whitecollarboxingtraining
+          make theme-sync THEME_DIR=.theme/themes/arena
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/whitecollarboxingtraining at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/arena at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi

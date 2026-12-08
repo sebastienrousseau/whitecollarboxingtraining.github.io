@@ -1,9 +1,9 @@
 {
   "pages_scanned": 17,
-  "passed_pillars": 10,
+  "passed_pillars": 9,
   "total_pillars": 10,
-  "pass_rate": 100.0,
-  "total_issues": 0,
+  "pass_rate": 90.0,
+  "total_issues": 15,
   "pillars": {
     "1. Output & Essential Files": {
       "pass": true,
@@ -22,8 +22,24 @@
       "issues": []
     },
     "4. SRI Hashes Sync": {
-      "pass": true,
-      "issues": []
+      "pass": false,
+      "issues": [
+        "404/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "about/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "accessibility/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "changelog/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "classes/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "contact/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "faqs/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "get-in-touch/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "made-with-ssg/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "offline/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "privacy/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "story/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "terms/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "thanks/index.html: SRI mismatch for /theme-init.6e337882.js",
+        "trainers/index.html: SRI mismatch for /theme-init.6e337882.js"
+      ]
     },
     "5. Hero Banner Subpage Isolation": {
       "pass": true,

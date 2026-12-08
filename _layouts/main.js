@@ -1,218 +1,131 @@
-/**
- * SPDX-FileCopyrightText: 2015-2026 Sebastien Rousseau
- * SPDX-License-Identifier: Apache-2.0 OR MIT
- * Visage Interactive Client Engine - White Collar Boxing Training
+/*! SPDX-License-Identifier: MIT
+ * Arena behaviour: the navigation disclosure, the search trigger docked in
+ * the header, and the three-state colour-mode control. Every control is in
+ * the markup and usable before this runs; this only upgrades them.
  */
-
-'use strict';
-
 (function () {
-  var root = document.documentElement;
-  var searchIndex = null;
+  'use strict';
 
-  /* 1. Visage 3-State Theme Engine */
-  function applyTheme(mode) {
-    root.setAttribute('data-theme-mode', mode);
-    if (mode === 'system') {
-      root.removeAttribute('data-theme');
-      try { localStorage.removeItem('theme'); } catch (e) {}
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn, { once: true });
     } else {
-      root.setAttribute('data-theme', mode);
-      try { localStorage.setItem('theme', mode); } catch (e) {}
+      fn();
     }
+  }
 
+  function initNav() {
+    var toggle = document.getElementById('navToggle');
+    var menu = document.getElementById('navMenu');
+    if (!toggle || !menu) return;
+
+    var setNav = function (open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('data-open', String(open));
+    };
+    setNav(false);
+
+    toggle.addEventListener('click', function () {
+      setNav(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    /* Escape closes the menu and hands focus back to its button. */
+    menu.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        setNav(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (toggle.getAttribute('aria-expanded') === 'true' &&
+          !menu.contains(event.target) && !toggle.contains(event.target)) {
+        setNav(false);
+      }
+    });
+
+    var wide = window.matchMedia('(min-width: 62.0625rem)');
+    if (typeof wide.addEventListener === 'function') {
+      wide.addEventListener('change', function (mq) {
+        if (mq.matches) setNav(false);
+      });
+    }
+  }
+
+  /* The generator appends its search trigger at the end of the body; moving
+     it into the header slot puts it in the tab order where it is painted.
+     The badge names the real shortcut (Cmd K on Apple, Ctrl K elsewhere),
+     and the accessible name says what a sighted visitor reads. */
+  function initSearch() {
+    var trigger = document.getElementById('ssg-search-btn');
+    var slot = document.querySelector('[data-ssg-search]');
+    if (trigger && slot) slot.replaceWith(trigger);
+
+    var hint = document.querySelector('#ssg-search-btn kbd');
+    if (!hint) return;
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) ||
+      navigator.platform || '';
+    hint.textContent = /mac|iphone|ipad|ipod/i.test(platform) ? '⌘K' : 'Ctrl K';
+    if (trigger) trigger.setAttribute('aria-label', 'Search ' + hint.textContent);
+  }
+
+  /* System, Light, Dark, in that order. System removes the attribute so
+     prefers-color-scheme decides; the other two are stored and stamped on
+     <html>. #mode-state sits inside the button, so its name carries it. */
+  function initMode() {
+    var root = document.documentElement;
+    var mode = document.getElementById('mode-toggle');
     var state = document.getElementById('mode-state');
-    if (state) {
-      state.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
-    }
-  }
+    if (!mode || !state) return;
 
-  function initThemeToggle() {
-    var modeToggle = document.getElementById('mode-toggle');
-    if (!modeToggle) return;
     var order = ['system', 'light', 'dark'];
-    function currentMode() {
-      var val = root.getAttribute('data-theme');
-      return val === 'light' || val === 'dark' ? val : 'system';
-    }
-    modeToggle.addEventListener('click', function () {
-      var next = order[(order.indexOf(currentMode()) + 1) % order.length];
-      applyTheme(next);
+    var labels = {
+      system: state.getAttribute('data-label-system') || 'System',
+      light: mode.getAttribute('data-label-light') || 'Light',
+      dark: mode.getAttribute('data-label-dark') || 'Dark'
+    };
+    var current = function () {
+      var value = root.getAttribute('data-theme');
+      return value === 'light' || value === 'dark' ? value : 'system';
+    };
+    var apply = function (value) {
+      try {
+        if (value === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', value);
+      } catch (e) { /* storage unavailable */ }
+      if (value === 'system') root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', value);
+      state.textContent = labels[value];
+    };
+
+    state.textContent = labels[current()];
+    mode.addEventListener('click', function () {
+      apply(order[(order.indexOf(current()) + 1) % order.length]);
     });
   }
 
-  /* 2. Responsive Navigation Drawer */
-  function initNavigationDrawer() {
-    var navToggle = document.getElementById('navToggle') || document.getElementById('navbarToggle');
-    var navMenu = document.getElementById('navMenu') || document.getElementById('navbarMenu');
-    function navbarToggle(open) {
-      if (!navToggle || !navMenu) return;
-      navToggle.setAttribute('aria-expanded', String(open));
-      navMenu.setAttribute('data-open', String(open));
-    }
-
-    if (!navToggle || !navMenu) return;
-    navbarToggle(false);
-    navToggle.addEventListener('click', function () {
-      var isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-      navbarToggle(!isOpen);
-    });
-    navMenu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) navbarToggle(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        navbarToggle(false);
-        navToggle.focus();
+  /* A wide table scrolls inside its own box, so it must be reachable and
+     named for keyboard users (WCAG 2.1.1). */
+  function initTables() {
+    document.querySelectorAll('.prose table').forEach(function (table) {
+      var wrap = table.parentElement;
+      /* A build step may already have wrapped it; reuse that box. */
+      if (!wrap || !wrap.classList.contains('table-responsive')) {
+        wrap = document.createElement('div');
+        wrap.className = 'table-responsive';
+        table.replaceWith(wrap);
+        wrap.appendChild(table);
       }
-    });
-    document.addEventListener('click', function (e) {
-      if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-        navbarToggle(false);
-      }
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', 'Table, scrollable');
     });
   }
 
-  /* 3. Search Slot & Modal Controller */
-  function placeSearch() {
-    var nav = document.getElementById('navMenu');
-    var slot = nav ? nav.querySelector('[data-ssg-search]') : null;
-    var btn = document.getElementById('ssg-search-btn');
-    if (slot && btn && btn !== slot) {
-      slot.replaceWith(btn);
-    } else if (nav && btn && btn.parentElement !== nav) {
-      nav.appendChild(btn);
-    }
-  }
-
-  function loadSearchIndex() {
-    if (searchIndex || typeof fetch !== 'function') return;
-    fetch('/search-index.json')
-      .then(function (res) { return res.ok ? res.json() : []; })
-      .then(function (data) { searchIndex = data; })
-      .catch(function () { searchIndex = []; });
-  }
-
-  function searchModal(open) {
-    var modal = document.getElementById('ssg-search-overlay') || document.getElementById('searchModal');
-    if (open) loadSearchIndex();
-    if (modal) {
-      modal.classList.toggle('active', open);
-    }
-  }
-  window.searchModal = searchModal;
-
-  /* 4. Interactive FAQ Controller */
-  function updateFaqCountLabel(countLabel, visibleCount, totalCount, query, currentCategory) {
-    if (!countLabel) return;
-    if (query) {
-      countLabel.textContent = 'Showing ' + visibleCount + ' of ' + totalCount + ' questions for "' + query + '"';
-    } else if (currentCategory !== 'all') {
-      var activePill = document.querySelector('.faq-pill.active');
-      var catName = activePill ? activePill.childNodes[0].textContent.trim() : currentCategory;
-      countLabel.textContent = 'Showing ' + visibleCount + ' of ' + totalCount + ' questions in ' + catName;
-    } else {
-      countLabel.textContent = 'Showing ' + visibleCount + ' of ' + totalCount + ' questions';
-    }
-  }
-
-  function filterFaqCards(faqCards, currentCategory, query) {
-    var visibleCount = 0;
-    faqCards.forEach(function (card) {
-      var cardCategory = card.getAttribute('data-category') || '';
-      var categoryMatch = (currentCategory === 'all') || (cardCategory === currentCategory);
-      var textContent = (card.textContent || '').toLowerCase();
-      var searchMatch = !query || textContent.indexOf(query) !== -1;
-
-      if (categoryMatch && searchMatch) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
-    });
-    return visibleCount;
-  }
-
-  function bindFaqToggleAll(toggleAllBtn, faqCards) {
-    if (!toggleAllBtn) return;
-    toggleAllBtn.addEventListener('click', function () {
-      var nextState = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
-      toggleAllBtn.setAttribute('aria-expanded', String(nextState));
-      var btnText = toggleAllBtn.querySelector('.btn-text');
-      if (btnText) {
-        btnText.textContent = nextState ? 'Collapse all' : 'Expand all';
-      }
-      faqCards.forEach(function (card) {
-        if (card.style.display !== 'none') card.open = nextState;
-      });
-    });
-  }
-
-  function initFaqController() {
-    var faqCards = document.querySelectorAll('.faq-card');
-    if (!faqCards.length) return;
-
-    var searchInput = document.getElementById('faqSearchInput');
-    var filterPills = document.querySelectorAll('.faq-pill');
-    var countLabel = document.getElementById('faqCountLabel');
-    var toggleAllBtn = document.getElementById('faqToggleAllBtn');
-    var noResults = document.getElementById('faqNoResults');
-    var resetBtn = document.getElementById('faqResetBtn');
-    var state = { category: 'all', query: '' };
-
-    function applyFilters() {
-      var trimmed = state.query.trim();
-      var visible = filterFaqCards(faqCards, state.category, trimmed.toLowerCase());
-      updateFaqCountLabel(countLabel, visible, faqCards.length, trimmed, state.category);
-      if (noResults) noResults.classList.toggle('visible', visible === 0);
-      if (trimmed && visible > 0 && visible <= 3) {
-        faqCards.forEach(function (c) { if (c.style.display !== 'none') c.open = true; });
-      }
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener('input', function (e) { state.query = e.target.value; applyFilters(); });
-      searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { searchInput.value = ''; state.query = ''; applyFilters(); }
-      });
-    }
-
-    filterPills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        filterPills.forEach(function (p) { p.classList.remove('active'); });
-        pill.classList.add('active');
-        state.category = pill.getAttribute('data-filter') || 'all';
-        applyFilters();
-      });
-    });
-
-    bindFaqToggleAll(toggleAllBtn, faqCards);
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        if (searchInput) searchInput.value = '';
-        state.query = '';
-        state.category = 'all';
-        filterPills.forEach(function (p) {
-          p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
-        });
-        applyFilters();
-      });
-    }
-  }
-
-  function init() {
-    placeSearch();
-    initThemeToggle();
-    initNavigationDrawer();
-    initFaqController();
-  }
-
-  placeSearch();
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  ready(function () {
+    initNav();
+    initSearch();
+    initMode();
+    initTables();
+  });
 })();

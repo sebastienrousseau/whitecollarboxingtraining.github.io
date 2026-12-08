@@ -23,7 +23,8 @@ make serve
 ## Directory Structure
 
 - `_posts/` — Markdown content pages with YAML frontmatter
-- `_layouts/` — the `whitecollarboxingtraining` theme from ssg-themes.github.io; change it there, then `make theme-sync THEME_DIR=<ssg-themes>/themes/whitecollarboxingtraining`
+- `_layouts/` — the anonymous `arena` theme from ssg-themes.github.io; change it there, then `make theme-sync THEME_DIR=<ssg-themes>/themes/arena`
+- `brand.toml` — every brand string the layouts show (name, logo, address, coaches, navigation, footer links); `make brand` writes it into each page's front matter, and `make build` fails when a page is stale
 - `scripts/` — Post-build generator (`post-build.py`), output pruning (`prune-output.py`), regression suite (`regression-test.py`), and validators
 - `audit/` — Mathematical WCAG 2.2 Level AAA contrast auditor (`contrast.py`)
 - `archive/legacy-gae-2015/` — Archived 2015 Google App Engine Python 2.7 codebase
