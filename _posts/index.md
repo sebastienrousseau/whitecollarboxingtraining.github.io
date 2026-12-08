@@ -3,8 +3,8 @@ title: "White Collar Boxing Training | London & UK Executive Boxing"
 description: "Premier white collar boxing training in Barnet, London and the UK. Beginner, amateur, and advanced coaching with Gary Foley and Sean Murphy."
 layout: "index"
 permalink: "https://whitecollarboxingtraining.com/"
-banner: "https://whitecollarboxingtraining.com/images/boxing/fightsphere-hero.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/fightsphere-hero.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 <section class="visage-intro" aria-label="Championship Boxing Club Introduction">
@@ -59,14 +59,14 @@ date: "2026-11-01T09:00:00Z"
 <section class="analysis-stage" aria-labelledby="hero-stage-heading">
   <div class="wrap stage-split">
     <div class="image-shell">
-      <img src="/images/boxing/hero-arena.webp" alt="Spotlit championship boxing ring and leather gloves inside the Barnet boxing arena" width="1280" height="720" loading="lazy" />
+      <img src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/hero-arena.webp" alt="Spotlit championship boxing ring and leather gloves inside the Barnet boxing arena" width="1280" height="720" loading="lazy" />
       <div class="consultation-card">
         <p class="lilac-label">Inside Anchor Hall · Barnet, North London</p>
         <h2 id="hero-stage-heading">Train in a real fighters' gym — zero ego, championship standards</h2>
         <p>Whether you are walking into a boxing gym for the very first time or sharpening your combinations for a black-tie charity show, every session at Anchor Hall is engineered around technical precision, defensive composure, and personal safety.</p>
         <details class="gym-video-drawer">
           <summary>Watch Coach Gary Foley's Original Barnet Gym Briefing (Video)</summary>
-          <video controls preload="none" poster="/images/boxing/hero-arena.webp" width="960" height="540" aria-label="Head Coach Gary Foley inside the Barnet boxing gym">
+          <video controls preload="none" poster="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/hero-arena.webp" width="960" height="540" aria-label="Head Coach Gary Foley inside the Barnet boxing gym">
             <source src="/videos/gary.mp4" type="video/mp4" />
             <source src="/videos/gary.ogv" type="video/ogg" />
             Your browser does not support HTML5 video. Call Gary Foley directly on 07749 116927.
@@ -90,7 +90,7 @@ date: "2026-11-01T09:00:00Z"
         <p>Preparing for a corporate gala or charity fight night in London? We take you from complete novice to composed contender over 8 to 12 weeks, managing your technical defence, ring generalship, weight cut, medical readiness, and ringside cornering on fight night.</p>
       </div>
       <div class="image-shell">
-        <img src="/images/boxing/fightsphere-sparring.webp" alt="Two white collar boxers in black headgear and 16oz sparring gloves exchanging punches under arena spotlights" width="1280" height="720" loading="lazy" />
+        <img src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/fightsphere-sparring.webp" alt="Two white collar boxers in black headgear and 16oz sparring gloves exchanging punches under arena spotlights" width="1280" height="720" loading="lazy" />
       </div>
     </div>
   </div>
@@ -105,7 +105,7 @@ date: "2026-11-01T09:00:00Z"
     </div>
     <div class="three-cells">
       <article>
-        <img src="/images/boxing/heavy-bag-conditioning.webp" alt="Boxer wrapping hands in crimson and black wraps before foundational heavy bag session" width="1280" height="720" loading="lazy" />
+        <img src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/heavy-bag-conditioning.webp" alt="Boxer wrapping hands in crimson and black wraps before foundational heavy bag session" width="1280" height="720" loading="lazy" />
         <div class="cell-body">
           <span>Tier 01 · The Novice (Foundation)</span>
           <h3>Basic / Beginner Boxing</h3>
@@ -118,7 +118,7 @@ date: "2026-11-01T09:00:00Z"
         </div>
       </article>
       <article>
-        <img src="/images/boxing/padwork-session.webp" alt="Intense 1-to-1 boxing padwork session with coach holding leather focus mitts" width="1280" height="720" loading="lazy" />
+        <img src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/padwork-session.webp" alt="Intense 1-to-1 boxing padwork session with coach holding leather focus mitts" width="1280" height="720" loading="lazy" />
         <div class="cell-body">
           <span>Tier 02 · The Contender (Intermediate)</span>
           <h3>Amateur / Mid-Level Camp</h3>
@@ -131,7 +131,7 @@ date: "2026-11-01T09:00:00Z"
         </div>
       </article>
       <article>
-        <img src="/images/boxing/fightsphere-sparring.webp" alt="Championship white collar boxing bout under dramatic arena spotlights" width="1280" height="720" loading="lazy" />
+        <img src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/fightsphere-sparring.webp" alt="Championship white collar boxing bout under dramatic arena spotlights" width="1280" height="720" loading="lazy" />
         <div class="cell-body">
           <span>Tier 03 · The Main Event (Ringside)</span>
           <h3>Advanced Fight Camp</h3>
@@ -186,7 +186,7 @@ date: "2026-11-01T09:00:00Z"
     <div class="specialist-grid">
       <article>
         <div class="coach-header">
-          <img class="trainer-portrait" src="/images/other/gary.webp" alt="Gary Foley — Head White Collar Boxing Trainer in London" width="104" height="104" />
+          <img class="trainer-portrait" src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/other/gary.webp" alt="Gary Foley — Head White Collar Boxing Trainer in London" width="104" height="104" />
           <div>
             <p class="lilac-label">Head White Collar Boxing Coach</p>
             <h3>Gary Foley</h3>
@@ -205,7 +205,7 @@ date: "2026-11-01T09:00:00Z"
       </article>
       <article>
         <div class="coach-header">
-          <img class="trainer-portrait" src="/images/other/sean.webp" alt="Sean Murphy — Commonwealth Games Gold Medallist and Lonsdale Belt Winner" width="104" height="104" />
+          <img class="trainer-portrait" src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/other/sean.webp" alt="Sean Murphy — Commonwealth Games Gold Medallist and Lonsdale Belt Winner" width="104" height="104" />
           <div>
             <p class="lilac-label">Senior Championship Coach</p>
             <h3>Sean Murphy</h3>

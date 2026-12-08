@@ -6,15 +6,15 @@ permalink: "https://whitecollarboxingtraining.com/story/"
 eyebrow: "From Gleason's Gym (1988) to Anchor Hall, London"
 headline: "The Story & Heritage of White Collar Boxing"
 lead: "How corporate professionals in New York and London transformed three-round executive bouts into an international combat sport and charity fundraising movement."
-banner: "https://whitecollarboxingtraining.com/images/boxing/fight-night-ringwalk.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/fight-night-ringwalk.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## From Gleason's Gym in Brooklyn to London's Executive Rings
 
 **White collar boxing** is a form of boxing in which men and women in white-collar professions train to fight at special events. Most have had no prior boxing experience before stepping onto the gym floor.
 
-![Executive charity fight night gala in London with spotlit boxing ring](/images/boxing/fight-night-ringwalk.webp)
+![Executive charity fight night gala in London with spotlit boxing ring](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/fight-night-ringwalk.webp)
 
 ### 1988: The Birth of White Collar Boxing in New York
 
@@ -26,7 +26,7 @@ By the early 2000s, white collar boxing had established a permanent home in **Lo
 
 At the same time, charity gala fight nights transformed white collar bouts into prestigious black-tie fundraising evenings, raising millions of pounds for UK charities while giving everyday professionals the unforgettable experience of walking out to their chosen entrance track under arena lights.
 
-![Authentic Lonsdale heavy bags and wooden gym floor at Anchor Hall in Barnet](/images/banner/banner.webp)
+![Authentic Lonsdale heavy bags and wooden gym floor at Anchor Hall in Barnet](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp)
 
 ### Safety, Governance & The International White Collar Boxing Association
 

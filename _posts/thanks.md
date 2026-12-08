@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/thanks/"
 eyebrow: "Enquiry Received"
 headline: "Thank you for getting in touch"
 lead: "Our coaching team will respond shortly. For immediate 1-to-1 bookings, please call 07749 116927."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Next Steps

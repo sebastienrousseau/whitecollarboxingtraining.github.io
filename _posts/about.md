@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/about/"
 eyebrow: "About & Standards"
 headline: "Authentic boxing coaching built on safety and pedigree"
 lead: "Combining over 20 years of London white collar experience with Commonwealth and British Championship boxing lineage."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Our Commitment to Boxing Excellence

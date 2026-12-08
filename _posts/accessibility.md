@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/accessibility/"
 eyebrow: "Inclusive Design"
 headline: "Accessibility Statement (WCAG 2.2 Level AAA)"
 lead: "We are committed to ensuring whitecollarboxingtraining.com is accessible to every visitor across all devices and assistive technologies."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Conformance Status

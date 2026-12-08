@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/privacy/"
 eyebrow: "Data Protection"
 headline: "Privacy Policy"
 lead: "How White Collar Boxing Training protects your privacy online and when you enquire about training in Barnet, London."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Zero Tracking Cookies

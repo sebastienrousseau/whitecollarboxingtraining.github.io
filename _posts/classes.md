@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/classes/"
 eyebrow: "Group Workshops & 1-to-1 Coaching"
 headline: "Boxing classes, workshops, and private tuition in Barnet"
 lead: "Flexible group training and bespoke 1-to-1 coaching at Anchor Hall, Bulwer Rd, Barnet, London EN5 5EX."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner_3.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_3.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Group Workshops &amp; 1-to-1 Private Sessions
@@ -16,7 +16,7 @@ We offer a range of group classes and workshops for both adults and children, al
 
 For 1-to-1 sessions, bespoke executive timings, or more information before attending your first class, please call **Gary Foley** directly on **[07749 116927](tel:+447749116927)** or **Sean Murphy** on **[07729 980677](tel:+447729980677)**.
 
-![Boxing classes and ring conditioning in Barnet, London](/images/banner/banner_3.webp)
+![Boxing classes and ring conditioning in Barnet, London](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_3.webp)
 
 ## Weekly Training Schedule (Anchor Hall, Barnet)
 

@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/offline/"
 eyebrow: "Offline Mode"
 headline: "You are currently offline"
 lead: "Even without an internet connection, you can still reach our Barnet coaching team directly by phone."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Key Gym Information

@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/made-with-ssg/"
 eyebrow: "Web Engineering"
 headline: "Built with Rust SSG and Skeletonic CSS"
 lead: "Compiled natively into zero-dependency static HTML, CSS, and structured metadata deployed at the Cloudflare edge."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Static-First Architecture

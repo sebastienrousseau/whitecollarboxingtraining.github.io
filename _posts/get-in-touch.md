@@ -6,15 +6,15 @@ permalink: "https://whitecollarboxingtraining.com/get-in-touch/"
 eyebrow: "Location & Direct Contact"
 headline: "Visit our Barnet gym or call us directly"
 lead: "Speak directly with our trainers to book a 1-to-1 session, join a group workshop, or plan your upcoming charity boxing fight camp."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner_4.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_4.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Direct Trainer Contacts &amp; Gym Address
 
 Whether you are a complete beginner or preparing for an upcoming white collar bout in London, the fastest way to get started is to call our coaching team directly.
 
-![White Collar Boxing Training gym in Barnet, North London](/images/banner/banner_4.webp)
+![White Collar Boxing Training gym in Barnet, North London](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_4.webp)
 
 | Contact Channel | Details | Best For |
 | :--- | :--- | :--- |

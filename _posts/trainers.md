@@ -6,15 +6,15 @@ permalink: "https://whitecollarboxingtraining.com/trainers/"
 eyebrow: "British, Commonwealth & London Ringside Pedigree"
 headline: "Meet Your Coaches: Gary Foley & Sean Murphy"
 lead: "Train 1-to-1 at Anchor Hall in Barnet with 20-year white collar veteran Gary Foley and Commonwealth Games Gold Medallist & Outright British Lonsdale Belt winner Sean Murphy."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner_3.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_3.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Championship Pedigree. Personal Mentorship.
 
 When you step into the ring at **Anchor Hall, Barnet, London EN5 5EX**, you are never handed off to a generic fitness instructor. Every 1-to-1 pad session, group class, and 12-week fight camp is coached personally by **Gary Foley** and **Sean Murphy** — two veterans with decades of proven British, Commonwealth, and international boxing pedigree.
 
-![Anchor Hall boxing ring and training floor in Barnet, North London](/images/banner/banner_3.webp)
+![Anchor Hall boxing ring and training floor in Barnet, North London](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_3.webp)
 
 ---
 
@@ -23,7 +23,7 @@ When you step into the ring at **Anchor Hall, Barnet, London EN5 5EX**, you are 
 <div class="specialist-grid">
   <article>
     <div class="coach-header">
-      <img class="trainer-portrait" src="/images/other/gary.webp" alt="Gary Foley — Head White Collar Boxing Coach in Barnet, London" width="104" height="104" />
+      <img class="trainer-portrait" src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/other/gary.webp" alt="Gary Foley — Head White Collar Boxing Coach in Barnet, London" width="104" height="104" />
       <div>
         <p class="lilac-label">Head White Collar Boxing Coach</p>
         <h3>Gary Foley</h3>
@@ -40,7 +40,7 @@ When you step into the ring at **Anchor Hall, Barnet, London EN5 5EX**, you are 
 
   <article>
     <div class="coach-header">
-      <img class="trainer-portrait" src="/images/other/sean.webp" alt="Sean Murphy — Commonwealth Games Gold Medallist & British Lonsdale Belt Outright Winner" width="104" height="104" />
+      <img class="trainer-portrait" src="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/other/sean.webp" alt="Sean Murphy — Commonwealth Games Gold Medallist & British Lonsdale Belt Outright Winner" width="104" height="104" />
       <div>
         <p class="lilac-label">Senior Championship Coach</p>
         <h3>Sean Murphy</h3>
@@ -60,7 +60,7 @@ When you step into the ring at **Anchor Hall, Barnet, London EN5 5EX**, you are 
 
 ## Watch Head Coach Gary Foley at Anchor Hall
 
-<video controls preload="metadata" poster="/images/banner/banner_4.webp" width="960" height="540">
+<video controls preload="metadata" poster="https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_4.webp" width="960" height="540">
   <source src="/videos/gary.mp4" type="video/mp4" />
   <source src="/videos/gary.ogv" type="video/ogg" />
   Your browser does not support HTML5 video.

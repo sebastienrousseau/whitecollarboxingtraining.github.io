@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/contact/"
 eyebrow: "Bookings & Enquiries"
 headline: "Book your 1-to-1 boxing assessment in Barnet, London"
 lead: "Speak directly with Gary Foley or Sean Murphy to schedule your introductory boxing session at Anchor Hall, Bulwer Rd, Barnet EN5 5EX."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner_4.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_4.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Direct Booking Channels

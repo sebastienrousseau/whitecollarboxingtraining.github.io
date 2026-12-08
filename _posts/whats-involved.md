@@ -6,15 +6,15 @@ permalink: "https://whitecollarboxingtraining.com/whats-involved/"
 eyebrow: "Three Progressive Skill Tiers · IWCBA Safety Aligned"
 headline: "What's Involved in Your White Collar Boxing Camp"
 lead: "From non-contact beginner padwork and heavy-bag conditioning to 12-week executive charity fight camps with full ringside cornering."
-banner: "https://whitecollarboxingtraining.com/images/boxing/padwork-session.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/padwork-session.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Three Progressive Tiers of White Collar Boxing Coaching
 
 Every contender who walks through the doors at **Anchor Hall, Barnet (EN5 5EX)** brings a different athletic background, schedule, and goal. Whether you are training purely for executive stress relief and peak cardiovascular fitness or preparing for an 8-to-12-week charity bout in front of 500 guests, our curriculum is structured into three progressive tiers.
 
-![Intense 1-to-1 executive boxing padwork session in London](/images/boxing/padwork-session.webp)
+![Intense 1-to-1 executive boxing padwork session in London](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/padwork-session.webp)
 
 ### Tier 1: Basic / Beginner Boxing Training (The Novice)
 
@@ -32,7 +32,7 @@ Built for intermediate boxers and professionals preparing for their first regula
 - **Conditioning**: High-intensity 2-minute and 3-minute interval rounds engineered to replicate the anaerobic demands of a 3 × 2-minute white collar bout.
 - **Contact Policy**: Optional, closely refereed technical drills and progressive sparring in full protective equipment (`16oz` sparring gloves, cheek-protector headguard, custom gumshield, and groin guard).
 
-![Boxer wrapping hands in crimson and black cotton wraps next to leather heavy bags](/images/boxing/heavy-bag-conditioning.webp)
+![Boxer wrapping hands in crimson and black cotton wraps next to leather heavy bags](https://cloudcdn.pro/whitecollarboxingtraining/v1/images/boxing/heavy-bag-conditioning.webp)
 
 ### Tier 3: Advanced Competitive Fight Camp (The Main Event)
 

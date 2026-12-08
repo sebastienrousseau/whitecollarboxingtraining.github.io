@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/faqs/"
 eyebrow: "Frequently Asked Questions"
 headline: "White Collar Boxing Training FAQ"
 lead: "Clear answers on how white collar boxing works, what to expect at your first Barnet gym session, and how we prepare you safely for the ring."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner_2.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner_2.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Training &amp; Eligibility

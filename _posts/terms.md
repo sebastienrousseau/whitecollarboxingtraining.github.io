@@ -6,8 +6,8 @@ permalink: "https://whitecollarboxingtraining.com/terms/"
 eyebrow: "Legal Terms"
 headline: "Terms of Use & Training Notice"
 lead: "Terms governing the use of whitecollarboxingtraining.com and participation in boxing training sessions."
-banner: "https://whitecollarboxingtraining.com/images/banner/banner.webp"
-logo: "https://whitecollarboxingtraining.com/images/logo/whitecollarboxingtraining.svg"
+banner: "https://cloudcdn.pro/whitecollarboxingtraining/v1/images/banner/banner.webp"
+logo: "https://cloudcdn.pro/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg"
 date: "2026-11-01T09:00:00Z"
 ---
 ## Physical Training &amp; Medical Readiness
