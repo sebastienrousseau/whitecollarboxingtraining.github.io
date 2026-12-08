@@ -5,6 +5,22 @@ All notable changes to `whitecollarboxingtraining.com` are documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to strict `+0.0.1` Semantic Versioning increments.
 
+## [0.0.3] - 2026-12-08
+
+### Changed
+- Hosting moves from GitHub Pages to Cloudflare Workers static assets: `wrangler.jsonc` (preview Worker `whitecollarboxingtraining-preview` on workers.dev, production Worker `whitecollarboxingtraining` on `whitecollarboxingtraining.com/*`), `worker/notFound.js` for the 404 status, and `.github/workflows/deploy-cloudflare.yml`. The GitHub Pages workflow, `CNAME`, `wrangler.toml` and `_headers` are removed; the zone sets the security headers.
+- ssg 0.0.77, pinned in `mise.toml` and in CI with the release archive's SHA-256; builds are reproducible (`SOURCE_DATE_EPOCH` from `CITATION.cff`) and CI checks the committed `public/`.
+- `_layouts/` comes from the `whitecollarboxingtraining` theme of ssg-themes.github.io (`make theme-sync`, CI job "Layouts match the theme").
+- Every image (photos, logo, favicons) is served from `cloudcdn.pro/whitecollarboxingtraining/v1/`; `images/` is no longer published.
+- The 2015 `.html` URLs redirect (301) to their directory form through `_redirects` instead of serving duplicate pages.
+- `docs/` no longer mirrors `public/`; it holds the release notes and `docs/WEBSITE-RUNBOOK.md`.
+
+### Removed
+- `.well-known/ai-plugin.json` and `.well-known/mcp.json`: the site has no API or MCP endpoint for them to describe.
+
+### Fixed
+- The 404, thank-you and offline pages carry one `noindex, follow` robots meta; `security.txt` (root and `.well-known/`) carries the RFC 9116 `Policy` field.
+
 ## [0.0.2] - 2026-11-01
 
 ### Added

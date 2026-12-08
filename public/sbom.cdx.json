@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "components": [
     {
-      "bom-ref": "ssg@0.0.71",
+      "bom-ref": "ssg@0.0.77",
       "description": "Static site generator",
       "externalReferences": [
         {
@@ -27,9 +27,9 @@
         }
       ],
       "name": "ssg",
-      "purl": "pkg:cargo/ssg@0.0.71",
+      "purl": "pkg:cargo/ssg@0.0.77",
       "type": "application",
-      "version": "0.0.71"
+      "version": "0.0.77"
     }
   ],
   "metadata": {
@@ -39,16 +39,16 @@
       "name": "static-site",
       "type": "application"
     },
-    "timestamp": "2026-11-01T15:32:11Z",
+    "timestamp": "2026-12-08T00:00:00Z",
     "tools": [
       {
         "name": "ssg",
         "vendor": "SSG Contributors",
-        "version": "0.0.71"
+        "version": "0.0.77"
       }
     ]
   },
-  "serialNumber": "urn:uuid:b3931c70-6c10-89b2-973b-56a053338aa6",
+  "serialNumber": "urn:uuid:3484baff-133c-8778-b9ad-32b2b7a54038",
   "specVersion": "1.5",
   "version": 1
 }

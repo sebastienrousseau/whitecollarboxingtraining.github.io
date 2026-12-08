@@ -1,4 +1,5 @@
-Contact: https://github.com/sebastienrousseau/whitecollarboxingtraining.github.io/security/advisories
-Expires: 2027-11-01T00:00:00.000Z
+Contact: https://github.com/sebastienrousseau/whitecollarboxingtraining.github.io/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Policy: https://github.com/sebastienrousseau/whitecollarboxingtraining.github.io/blob/main/SECURITY.md
 Preferred-Languages: en
 Canonical: https://whitecollarboxingtraining.com/.well-known/security.txt
