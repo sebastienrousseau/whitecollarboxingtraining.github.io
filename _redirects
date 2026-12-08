@@ -1,4 +1,10 @@
-# Cloudflare Pages & Netlify Redirects for whitecollarboxingtraining.com
-https://www.whitecollarboxingtraining.com/* https://whitecollarboxingtraining.com/:splat 301!
-https://whitecollarboxingtraining.github.io/* https://whitecollarboxingtraining.com/:splat 301!
-/index.html / 301
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Read by Cloudflare Workers static assets (copied into public/ by
+# scripts/post-build.py). The 2015 site served each page as /<slug>.html;
+# those URLs move permanently to the page's directory form. www to apex
+# and the trailing-slash rules live in the zone's Single Redirects.
+/story.html /story/ 301
+/whats-involved.html /whats-involved/ 301
+/trainers.html /trainers/ 301
+/classes.html /classes/ 301
+/get-in-touch.html /get-in-touch/ 301

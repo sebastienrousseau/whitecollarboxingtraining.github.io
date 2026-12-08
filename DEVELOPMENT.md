@@ -3,14 +3,14 @@
 
 ## Prerequisites
 
-- Rust `ssg` (`0.0.69` or newer)
-- Python `3.11+` (`Pillow` optional for `.webp` generation)
+- Rust `ssg` `0.0.77`, installed by mise from `mise.toml` (`mise install`)
+- Python `3.11+`
 - Node.js `20+`
 
 ## Local Build & Verification
 
 ```bash
-# Compile _posts/ and _layouts/ into public/ and docs/
+# Compile _posts/ and _layouts/ into public/, prune it and run ssg audit
 make build
 
 # Run full lint, test, contrast, and ssg audit suite
@@ -23,8 +23,10 @@ make serve
 ## Directory Structure
 
 - `_posts/` — Markdown content pages with YAML frontmatter
-- `_layouts/` — Handlebars/SSG HTML templates, `styles.css`, `skeletonic.min.css`, `theme-init.js`, and `main.js`
-- `scripts/` — Post-build SEO/AI generator (`post-build.py`), regression suite (`regression-test.py`), and validators
+- `_layouts/` — the `whitecollarboxingtraining` theme from ssg-themes.github.io; change it there, then `make theme-sync THEME_DIR=<ssg-themes>/themes/whitecollarboxingtraining`
+- `scripts/` — Post-build generator (`post-build.py`), output pruning (`prune-output.py`), regression suite (`regression-test.py`), and validators
 - `audit/` — Mathematical WCAG 2.2 Level AAA contrast auditor (`contrast.py`)
 - `archive/legacy-gae-2015/` — Archived 2015 Google App Engine Python 2.7 codebase
-- `public/` & `docs/` — Compiled static output and Cloudflare edge configuration artifacts
+- `public/` — Compiled static output, deployed to Cloudflare Workers by `.github/workflows/deploy-cloudflare.yml`
+- `docs/` — Release notes and `WEBSITE-RUNBOOK.md`
+- `worker/`, `wrangler.jsonc` — Workers static assets configuration

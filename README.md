@@ -52,7 +52,7 @@ make build
 
 | Tool | Minimum Version | Purpose |
 | :--- | :--- | :--- |
-| `ssg` | `0.0.69` | Rust Static Site Generator compiler |
+| `ssg` | `0.0.77` | Rust Static Site Generator compiler, installed by mise (`mise.toml`) |
 | `python3` | `3.11+` | Post-build SEO/AI pipeline and WCAG AAA contrast auditors |
 | `node` | `20+` | Property-based fuzz tests and HTML validation |
 | `make` | `3.81+` | Single-command build and quality gate orchestration |
@@ -60,7 +60,7 @@ make build
 ## Quick Start
 
 ```bash
-# Compile Markdown content (_posts/) and templates (_layouts/) into public/ and docs/
+# Compile _posts/ and _layouts/ into public/, prune it and run ssg audit
 make build
 
 # Run the complete verification gate (lint, regression tests, property tests, WCAG AAA audit)
@@ -75,20 +75,20 @@ make serve
 | Component | Path | Responsibility |
 | :--- | :--- | :--- |
 | Content Source | `_posts/*.md` | Frontmatter-validated Markdown pages for programmes, trainers, classes, and FAQs |
-| Theme Layouts | `_layouts/*.html`, `_layouts/styles.css` | WCAG 2.2 AAA Championship Crimson &amp; Obsidian theme built on Skeletonic CSS |
-| Edge Config | `ssg.toml`, `wrangler.toml`, `_headers`, `_redirects`, `CNAME` | Cloudflare Pages/Workers routing, HSTS, CSP, and immutable cache policies |
+| Theme Layouts | `_layouts/*.html`, `_layouts/styles.css` | The `whitecollarboxingtraining` theme from ssg-themes.github.io (`make theme-sync`), built on Skeletonic CSS |
+| Hosting | `wrangler.jsonc`, `worker/notFound.js`, `_redirects` | Cloudflare Workers static assets: preview on workers.dev, production on `whitecollarboxingtraining.com/*` |
 | Legacy Archive | `archive/legacy-gae-2015/` | Complete 2015 Google App Engine Python 2.7 / `webapp2` / Jinja2 source archive |
 
 ## Capabilities at a glance
 
 | Capability | Status | Implementation |
 | :--- | :--- | :--- |
-| Rust SSG Compilation | Verified | `ssg build --content _posts --template _layouts --output public` |
+| Rust SSG Compilation | Verified | `make build` (`ssg build -f ssg.toml`, post-build, prune, `ssg audit`) |
 | WCAG 2.2 Level AAA Contrast | Verified | `>= 7.59:1` across all light and dark theme token pairs (`audit/contrast.py`) |
 | Google &amp; Local SEO | Verified | Schema.org `@graph` (`ExerciseGym`, `SportsActivityLocation`, `LocalBusiness`, `Person`, `OfferCatalog`) |
-| AI Search Readiness | Verified | `llms.txt`, `llms-full.txt`, `agents.txt`, `.well-known/ai-plugin.json`, `.well-known/mcp.json` |
-| Legacy URL Continuity | Verified | Both clean directory routes (`/story/`) and 2015 `.html` routes (`/story.html`) emitted |
-| Cloudflare Setup | Verified | `wrangler.toml`, `_headers`, `_redirects`, `CNAME` (`whitecollarboxingtraining.com`) |
+| AI Search Readiness | Verified | `llms.txt`, `llms-full.txt`, `agents.txt` |
+| Legacy URL Continuity | Verified | 2015 `.html` routes (`/story.html`) redirect 301 to their directory route (`/story/`) |
+| Cloudflare Setup | Verified | `wrangler.jsonc`; zone settings in `docs/WEBSITE-RUNBOOK.md` |
 
 ## Ecosystem comparison
 
@@ -115,15 +115,16 @@ make serve
 
 ## Configuration
 
-Site-level compilation and Cloudflare edge headers are configured in [`ssg.toml`](ssg.toml) and [`wrangler.toml`](wrangler.toml):
+Site compilation is configured in [`ssg.toml`](ssg.toml) and hosting in [`wrangler.jsonc`](wrangler.jsonc); the security headers are set by the Cloudflare zone:
 
 ```toml
 site_name = "White Collar Boxing Training"
 base_url = "https://whitecollarboxingtraining.com"
 language = "en-GB"
 
-[edge_headers]
-targets = ["netlify", "cloudflare", "vercel"]
+[agents]
+agents_txt = true
+ai_plugin = false
 ```
 
 ## Examples
