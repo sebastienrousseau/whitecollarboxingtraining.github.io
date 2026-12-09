@@ -5,6 +5,24 @@ All notable changes to `whitecollarboxingtraining.com` are documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to strict `+0.0.1` Semantic Versioning increments.
 
+## [0.0.3] - 2026-12-08
+
+### Changed
+- Hosting moves from GitHub Pages to Cloudflare Workers static assets: `wrangler.jsonc` (preview Worker `whitecollarboxingtraining-preview` on workers.dev, production Worker `whitecollarboxingtraining` on `whitecollarboxingtraining.com/*`), `worker/notFound.js` for the 404 status, and `.github/workflows/deploy-cloudflare.yml`. The GitHub Pages workflow, `CNAME`, `wrangler.toml` and `_headers` are removed; the zone sets the security headers.
+- ssg 0.0.77, pinned in `mise.toml` and in CI with the release archive's SHA-256; builds are reproducible (`SOURCE_DATE_EPOCH` from `CITATION.cff`) and CI checks the committed `public/`.
+- `_layouts/` comes from the anonymous `arena` theme of ssg-themes.github.io (`make theme-sync`, CI job "Layouts match the theme"), which passes every gallery gate: AAA colour in light and dark, a three-state colour mode control that follows the system by default, 44px targets, and reflow at 320px. Every brand string now lives in `brand.toml`; `make brand` (`scripts/brand_sync.py`) writes it into each page's front matter and `make build` fails when a page is stale.
+- The home hero shows its photograph beside the copy instead of behind a gradient, the header is opaque, and the bands are flat colours; content classes are renamed from `visage-*` to `arena-*`. The third programme card uses its own photograph rather than repeating the sparring one.
+- Internal links use the canonical `/page/` form instead of `/page/index.html`.
+- Every image (photos, logo, favicons) is served from `cloudcdn.pro/whitecollarboxingtraining/v1/`; `images/` is no longer published.
+- The 2015 `.html` URLs redirect (301) to their directory form through `_redirects` instead of serving duplicate pages.
+- `docs/` no longer mirrors `public/`; it holds the release notes and `docs/WEBSITE-RUNBOOK.md`.
+
+### Removed
+- `.well-known/ai-plugin.json` and `.well-known/mcp.json`: the site has no API or MCP endpoint for them to describe.
+
+### Fixed
+- The 404, thank-you and offline pages carry one `noindex, follow` robots meta; `security.txt` (root and `.well-known/`) carries the RFC 9116 `Policy` field.
+
 ## [0.0.2] - 2026-11-01
 
 ### Added

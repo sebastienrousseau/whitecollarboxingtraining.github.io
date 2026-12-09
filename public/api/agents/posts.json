@@ -24,7 +24,7 @@
     "tags": [],
     "title": "Release Changelog | White Collar Boxing Training",
     "url": "https://whitecollarboxingtraining.com/changelog/",
-    "wordCount": 133
+    "wordCount": 210
   },
   {
     "date": "2026-11-01T09:00:00Z",
@@ -58,7 +58,7 @@
     "description": "Contact White Collar Boxing Training at Anchor Hall, Bulwer Rd, Barnet, London EN5 5EX. Call Gary Foley on 07749 116927 or Sean Murphy on 07729 980677.",
     "locale": "en-GB",
     "tags": [],
-    "title": "Get in Touch | Anchor Hall, Bulwer Rd, Barnet, London EN5 5EX",
+    "title": "Get in Touch | Anchor Hall, Bulwer Rd, Barnet EN5 5EX",
     "url": "https://whitecollarboxingtraining.com/get-in-touch/",
     "wordCount": 346
   },
@@ -69,14 +69,14 @@
     "tags": [],
     "title": "White Collar Boxing Training | London & UK Executive Boxing",
     "url": "https://whitecollarboxingtraining.com/index.html",
-    "wordCount": 1540
+    "wordCount": 1567
   },
   {
     "date": "2026-11-01T09:00:00Z",
     "description": "Technical overview of how whitecollarboxingtraining.com is compiled with the Rust Static Site Generator (SSG) and Skeletonic CSS.",
     "locale": "en-GB",
     "tags": [],
-    "title": "Made with SSG & Skeletonic CSS | White Collar Boxing Training",
+    "title": "Made with SSG & Skeletonic | White Collar Boxing Training",
     "url": "https://whitecollarboxingtraining.com/made-with-ssg/",
     "wordCount": 57
   },
@@ -127,7 +127,7 @@
   },
   {
     "date": "2026-11-01T09:00:00Z",
-    "description": "Train in London with Head White Collar Boxing Coach Gary Foley (07749 116927) and Commonwealth Games Gold Medallist & Lonsdale Belt Winner Sean Murphy (07729 980677).",
+    "description": "Train in London with Head Coach Gary Foley (07749 116927) and Commonwealth Games Gold Medallist & Lonsdale Belt Winner Sean Murphy (07729 980677).",
     "locale": "en-GB",
     "tags": [],
     "title": "Meet Our Boxing Trainers | Gary Foley & Sean Murphy",

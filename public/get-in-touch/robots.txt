@@ -1,2 +1,0 @@
-User-agent: *
-Sitemap: https://whitecollarboxingtraining.com/get-in-touch/sitemap.xml

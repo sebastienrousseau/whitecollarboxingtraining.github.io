@@ -12,12 +12,11 @@ content_dir = "_posts"
 template_dir = "_layouts"
 output_dir = "public"
 
+# ai-plugin.json and mcp.json are off: the site has no API or MCP
+# endpoint for them to describe.
 [agents]
 agents_txt = true
-ai_plugin = true
+ai_plugin = false
 
 [agents.mcp]
-enabled = true
-
-[edge_headers]
-targets = ["netlify", "cloudflare", "vercel"]
+enabled = false
