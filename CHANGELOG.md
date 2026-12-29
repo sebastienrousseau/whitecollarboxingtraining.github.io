@@ -5,6 +5,14 @@ All notable changes to `whitecollarboxingtraining.com` are documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to strict `+0.0.1` Semantic Versioning increments.
 
+## [Unreleased]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `whitecollarboxingtraining` is now `whitecollarboxingtraining-site` and
+  `whitecollarboxingtraining-preview` is now `whitecollarboxingtraining-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.3] - 2026-12-08
 
 ### Changed

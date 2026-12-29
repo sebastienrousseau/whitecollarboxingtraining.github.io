@@ -3,7 +3,7 @@
 # - pull request: validate the config with a dry run, no credentials.
 # - push to a feat/** branch (or a manual run off main): deploy a
 #   preview to workers.dev only
-#   (https://whitecollarboxingtraining-preview.team-rousseau-account.workers.dev).
+#   (https://whitecollarboxingtraining-site-preview.team-rousseau-account.workers.dev).
 # - push to main: deploy production, serving whitecollarboxingtraining.com.
 name: Deploy Cloudflare
 
