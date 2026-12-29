@@ -15,6 +15,9 @@ Zone changes are prepared in the owner's zone script
 covers stay unticked until it has run and the live check passes.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `whitecollarboxingtraining` is now `whitecollarboxingtraining-site` and `whitecollarboxingtraining-preview` is now
+  `whitecollarboxingtraining-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route whitecollarboxingtraining.com/*. 2026-12-08: `wrangler@4.168.0 deploy --dry-run --env=""` and `--env=production` both exit 0.
 - [x] not_found_handling 404-page; html_handling auto-trailing-slash. 2026-12-08, preview Worker: `/no-such-page` 404 with the site's 404 page, `/404` and `/404/` 404 (worker/notFound.js), `/trainers` 307 to `/trainers/`.
 - [x] Deploy workflow: preview on pull requests, production from main. 2026-12-08: "Deploy Cloudflare" run 1 (push of feat/v0.0.3) succeeded and the preview answers 200 on `/`; pull requests run the dry run; production runs on main.
